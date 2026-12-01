@@ -8,7 +8,8 @@
    3) 안 쓰는 항목은 지우거나 비워도 돼요. 비어 있는 항목은 화면에 안 나와요.
    4) 화면 이미지는 images 폴더에 넣고 images 항목에 경로를 적어요.
    5) github 칸에 그 프로젝트의 GitHub 저장소 주소를 적으면 "GitHub에서 코드 보기" 버튼이 열려요.
-   6) 저장 후 git add . → git commit → git push 하면 1~2분 뒤 사이트에 반영돼요.
+   6) demo 칸에 실제로 써볼 수 있는 사이트 주소를 적으면 "데모 보기" 버튼이 열려요. 비워 두면 버튼이 안 보여요.
+   7) 저장 후 git add . → git commit → git push 하면 1~2분 뒤 사이트에 반영돼요.
 
    템플릿
    {
@@ -24,6 +25,7 @@
      result: ["결과나 향상된 점"],
      next: ["아쉬운 점과 다음 단계"],
      images: [{ src: "images/my-project-1.png", alt: "화면 설명", caption: "캡션" }],
+     demo: "https://...",                            // 써볼 수 있는 사이트 주소 (없으면 빈 칸)
      github: "https://github.com/gkwnsgh/저장소",   // 비워 두면 버튼이 "준비 중"으로 보여요
      links: [{ label: "체험해보기", url: "https://..." }],  // 그 밖의 버튼 (없으면 빈 칸 [])
      draft: false                    // true면 "정리 중" 표시
@@ -62,32 +64,10 @@ window.PROJECTS = [
       "빠진 장소와 꿀팁은 제안 폼으로 계속 받아서 채워 갈 수 있어요."
     ],
     images: [],
+    demo: "",
     github: "",
     links: [],
     draft: false
-  },
-  {
-    id: "knut-connect",
-    short: "KNUT CONNECT",
-    title: "KNUT CONNECT",
-    tagline: "룸메이트, 택시 합승, 중고거래, 공모전·스터디 모집을 한곳에 모은 교통대 학생 서비스",
-    kind: "팀 프로젝트",
-    period: "2026년 11월",
-    stack: ["HTML", "CSS", "JavaScript"],
-    why: [
-      "가이드북으로 학교 정보를 정리한 뒤, 학생들에게 정보 말고 어떤 기능이 더 필요한지 팀에서 이야기했어요."
-    ],
-    how: [
-      "팀 회의에서 후보 기능을 모았어요. 룸메이트와 방 찾기 묶기, 택시 같이 탈 사람 4명을 모아 1/n로 정산하기, 교내 중고거래, 공모전·스터디 팀원 모집이 나왔어요.",
-      "팀원 4명이 각자 버전을 하나씩 만들고 그중 괜찮은 것을 골라 발표하기로 했어요.",
-      "내 버전은 후보 기능을 모두 담는 방향으로 만들었어요."
-    ],
-    result: [],
-    next: [],
-    images: [],
-    github: "",
-    links: [],
-    draft: true
   },
   {
     id: "homework-submission",
@@ -119,39 +99,8 @@ window.PROJECTS = [
       "다음에 넣고 싶은 기능은 가입한 학생 관리, 학번 또는 이메일 인증, 채점과 코멘트, 제출 현황 CSV 내보내기예요."
     ],
     images: [],
+    demo: "",
     github: "",
-    links: [],
-    draft: false
-  },
-  {
-    id: "classroom-reservation",
-    short: "강의실 예약",
-    title: "강의실 예약 시스템",
-    tagline: "강의실, 요일, 시간, 이름을 넣어 예약하고 취소하고 시간표를 보는 웹 서비스",
-    kind: "수업 프로젝트",
-    period: "2026년 10월",
-    stack: ["Python", "Flask", "HTML/CSS/JavaScript", "GitHub Pages", "Render"],
-    why: [
-      "강의실 예약을 규칙에 맞게 처리하는 코드(RoomBooking)를 만들고, 그것을 누구나 브라우저에서 써볼 수 있는 웹 화면으로 이어 붙이는 것이 목표였어요."
-    ],
-    how: [
-      "예약 규칙은 solution.py의 RoomBooking 클래스 한 곳에 두고, 예약(book), 취소(cancel), 시간표 조회(get_schedule) 세 가지 기능으로 나눴어요.",
-      "Flask 서버가 RoomBooking을 그대로 불러 쓰고, /api/book, /api/cancel, /api/schedule 세 주소로 기능을 열었어요. 웹 쪽에는 규칙을 따로 만들지 않아서 규칙이 한 곳에만 있어요.",
-      "화면은 예약, 취소, 시간표 세 구역으로 만들었어요. 강의실(A101, A102, B201)과 요일은 목록에서 고르거나 직접 입력할 수 있고, 10.5 같은 시각도 그대로 서버에 보내서 규칙이 판단하게 했어요.",
-      "결과는 초록색 '예약 성공', 빨간색 '예약 실패'처럼 크게 보여줘서 한눈에 알 수 있게 했어요.",
-      "화면은 GitHub Pages에, 서버는 Render 무료 서비스에 따로 올렸어요. 주소가 서로 달라서 서버가 다른 주소의 요청을 받도록(CORS) 설정했어요.",
-      "예약을 서버 메모리에 기억하기 때문에 서버 작업자(워커)를 1개로 고정했어요."
-    ],
-    result: [
-      "링크로 여는 화면에서 예약, 취소, 시간표 조회를 할 수 있고, 같은 규칙 코드가 서버에서 결과를 판단해요.",
-      "첫 커밋, 자유 입력칸 개선, GitHub Pages 배포 순서로 나눠서 기록을 남겼어요."
-    ],
-    next: [
-      "예약이 서버 메모리에만 저장돼서 서버가 다시 시작되면 사라져요. 파일이나 데이터베이스에 저장하면 해결할 수 있어요.",
-      "Render 무료 서버는 한동안 쓰지 않으면 잠들어서 첫 요청이 느릴 수 있어요."
-    ],
-    images: [],
-    github: "https://github.com/gkwnsgh/room-booking",
     links: [],
     draft: false
   },
@@ -186,10 +135,9 @@ window.PROJECTS = [
       "학생회와 협의해 신뢰도 기준과 안전 장소를 확정하고, 시범 운영으로 사용자 의견을 반영해요."
     ],
     images: [],
+    demo: "https://ysyny1126-bot.github.io/campusmate",
     github: "",
-    links: [
-      { label: "체험해보기", url: "https://ysyny1126-bot.github.io/campusmate" }
-    ],
+    links: [],
     draft: false
   }
 ];

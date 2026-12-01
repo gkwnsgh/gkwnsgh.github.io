@@ -93,5 +93,6 @@ main{max-width:var(--maxw);margin:0 auto;padding:8px var(--gutter) 0;outline:non
 @media (min-width:700px){.sec{padding:24px 26px 22px}}
 
 /* GitHub 저장소 버튼 */
-.gh{margin:0 0 24px}
+.gh{margin:0 0 24px;display:flex;flex-wrap:wrap;gap:10px}
+.btn.line{background:transparent;color:var(--ink);border:1px solid var(--muted)}
 .btn.off{background:transparent;color:var(--muted);border:1px dashed var(--muted);cursor:default}

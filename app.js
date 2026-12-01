@@ -59,11 +59,16 @@
     arr(p.stack).forEach(function (s) { meta += '<li>' + esc(s) + '</li>'; });
     if (meta) h += '<ul class="meta">' + meta + '</ul>';
 
-    if (p.github) {
-      h += '<p class="gh"><a class="btn" href="' + esc(safeUrl(p.github)) + '" target="_blank" rel="noopener noreferrer">GitHub에서 코드 보기 ↗</a></p>';
-    } else {
-      h += '<p class="gh"><span class="btn off" aria-disabled="true">GitHub 저장소 준비 중</span></p>';
+    var actions = '';
+    if (p.demo) {
+      actions += '<a class="btn" href="' + esc(safeUrl(p.demo)) + '" target="_blank" rel="noopener noreferrer">데모 보기 ↗</a>';
     }
+    if (p.github) {
+      actions += '<a class="btn' + (p.demo ? ' line' : '') + '" href="' + esc(safeUrl(p.github)) + '" target="_blank" rel="noopener noreferrer">GitHub에서 코드 보기 ↗</a>';
+    } else {
+      actions += '<span class="btn off" aria-disabled="true">GitHub 저장소 준비 중</span>';
+    }
+    h += '<p class="gh">' + actions + '</p>';
 
     if (p.draft) h += '<p class="draftnote">이 프로젝트는 아직 정리 중이에요. 내용이 채워지면 이 안내가 사라져요.</p>';
 
