@@ -64,8 +64,8 @@ window.PROJECTS = [
       "빠진 장소와 꿀팁은 제안 폼으로 계속 받아서 채워 갈 수 있어요."
     ],
     images: [],
-    demo: "",
-    github: "",
+    demo: "https://gkwnsgh.github.io/ktnu-guidebook/",
+    github: "https://github.com/gkwnsgh/ktnu-guidebook",
     links: [],
     draft: false
   },
