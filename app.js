@@ -59,6 +59,12 @@
     arr(p.stack).forEach(function (s) { meta += '<li>' + esc(s) + '</li>'; });
     if (meta) h += '<ul class="meta">' + meta + '</ul>';
 
+    if (p.github) {
+      h += '<p class="gh"><a class="btn" href="' + esc(safeUrl(p.github)) + '" target="_blank" rel="noopener noreferrer">GitHub에서 코드 보기 ↗</a></p>';
+    } else {
+      h += '<p class="gh"><span class="btn off" aria-disabled="true">GitHub 저장소 준비 중</span></p>';
+    }
+
     if (p.draft) h += '<p class="draftnote">이 프로젝트는 아직 정리 중이에요. 내용이 채워지면 이 안내가 사라져요.</p>';
 
     var shots = arr(p.images).filter(function (m) { return m && m.src; });

@@ -7,7 +7,8 @@
    2) id는 영어 소문자와 하이픈만 써요. 이 값이 고유 주소(#/id)가 돼요.
    3) 안 쓰는 항목은 지우거나 비워도 돼요. 비어 있는 항목은 화면에 안 나와요.
    4) 화면 이미지는 images 폴더에 넣고 images 항목에 경로를 적어요.
-   5) 저장 후 git add . → git commit → git push 하면 1~2분 뒤 사이트에 반영돼요.
+   5) github 칸에 그 프로젝트의 GitHub 저장소 주소를 적으면 "GitHub에서 코드 보기" 버튼이 열려요.
+   6) 저장 후 git add . → git commit → git push 하면 1~2분 뒤 사이트에 반영돼요.
 
    템플릿
    {
@@ -23,7 +24,8 @@
      result: ["결과나 향상된 점"],
      next: ["아쉬운 점과 다음 단계"],
      images: [{ src: "images/my-project-1.png", alt: "화면 설명", caption: "캡션" }],
-     links: [{ label: "GitHub 코드", url: "https://github.com/gkwnsgh/저장소" }],
+     github: "https://github.com/gkwnsgh/저장소",   // 비워 두면 버튼이 "준비 중"으로 보여요
+     links: [{ label: "체험해보기", url: "https://..." }],  // 그 밖의 버튼 (없으면 빈 칸 [])
      draft: false                    // true면 "정리 중" 표시
    },
    ============================================================ */
@@ -60,6 +62,7 @@ window.PROJECTS = [
       "빠진 장소와 꿀팁은 제안 폼으로 계속 받아서 채워 갈 수 있어요."
     ],
     images: [],
+    github: "",
     links: [],
     draft: false
   },
@@ -82,6 +85,7 @@ window.PROJECTS = [
     result: [],
     next: [],
     images: [],
+    github: "",
     links: [],
     draft: true
   },
@@ -115,6 +119,7 @@ window.PROJECTS = [
       "다음에 넣고 싶은 기능은 가입한 학생 관리, 학번 또는 이메일 인증, 채점과 코멘트, 제출 현황 CSV 내보내기예요."
     ],
     images: [],
+    github: "",
     links: [],
     draft: false
   },
@@ -146,6 +151,7 @@ window.PROJECTS = [
       "Render 무료 서버는 한동안 쓰지 않으면 잠들어서 첫 요청이 느릴 수 있어요."
     ],
     images: [],
+    github: "https://github.com/gkwnsgh/room-booking",
     links: [],
     draft: false
   },
@@ -180,6 +186,7 @@ window.PROJECTS = [
       "학생회와 협의해 신뢰도 기준과 안전 장소를 확정하고, 시범 운영으로 사용자 의견을 반영해요."
     ],
     images: [],
+    github: "",
     links: [
       { label: "체험해보기", url: "https://ysyny1126-bot.github.io/campusmate" }
     ],
